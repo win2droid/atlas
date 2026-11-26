@@ -1,0 +1,25 @@
+{
+  "agentModels": {
+    "win2droid-deepseek-primary": {
+      "model": "deepseek/deepseek-v4.1-flash"
+    },
+    "win2droid-nemotron-backup": {
+      "model": "nvidia/nemotron-3.5-super-vl"
+    },
+    "win2droid-ernie-research": {
+      "model": "baidu/ernie-5.5-flash-preview:free"
+    },
+    "win2droid-hy4-docs": {
+      "model": "tencent/hy4-flash"
+    }
+  },
+  "agentRouting": {
+    "default": "win2droid-deepseek-primary",
+    "primary-coder": "win2droid-deepseek-primary",
+    "backup-coder": "win2droid-nemotron-backup",
+    "researcher": "win2droid-ernie-research",
+    "documentation-manager": "win2droid-hy4-docs",
+    "benchmark-analyst": "win2droid-nemotron-backup",
+    "database-auditor": "win2droid-hy4-docs"
+  }
+}

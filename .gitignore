@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+coverage/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+storage/
+quarantine/
+artifacts/private/
+*.sqlite3
+.DS_Store
+Thumbs.db
+
+# Local OpenClaude settings may contain plaintext provider credentials.
+.openclaude/settings.json

@@ -1,0 +1,16 @@
+{
+  "manufacturer": "Lenovo",
+  "marketing_name": "Legion Tab Gen 2",
+  "model_code": "TB320FC",
+  "soc": "Qualcomm Snapdragon 8+ Gen 1",
+  "gpu": "Qualcomm Adreno 730",
+  "display": {
+    "resolution_px": [
+      2560,
+      1600
+    ],
+    "maximum_refresh_hz": 144
+  },
+  "source_status": "user_supplied_and_pending_independent_verification",
+  "verification_date": null
+}

@@ -1,0 +1,17 @@
+{
+  "name": "win2droid-atlas",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @win2droid-atlas/web",
+    "build": "npm run build --workspace @win2droid-atlas/web",
+    "lint": "npm run lint --workspace @win2droid-atlas/web",
+    "typecheck": "npm run typecheck --workspace @win2droid-atlas/web"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
