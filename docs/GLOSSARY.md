@@ -2,7 +2,7 @@
 > Type: Reference · Status: Planned · Verified against: no-git
 
 ## 1. Purpose and scope
-Defines the domain vocabulary used by the project. It does not define database columns or API payloads; those belong to `IDENTITY_MODEL.md` and `DATA_CONTRACTS.md`.
+Defines the domain vocabulary used by the project. It does not define database columns or API payloads; those belong to `IDENTITY_MODEL.md`, `API_SPEC.md` and the versioned cross-repository contracts described in `INTEGRATIONS.md`.
 
 ## 2. Definitions used in this file
 | Term | Definition | Is not | Avoid |

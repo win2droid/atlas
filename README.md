@@ -1,41 +1,55 @@
 # Win2Droid Atlas
-> Type: Explanation · Status: Planned · Verified against: no-git
 
-## Overview
+Win2Droid Atlas is the website and platform API for a community-maintained catalogue of PC games run on Android through Windows-compatibility frontends. It manages accounts, game/device catalogue data, submissions, upload security, workflow orchestration, moderation and public benchmark records.
 
-Win2Droid Atlas is a planned community-maintained database for PC games executed on Android through Windows-compatibility frontends. It records game builds, Android devices, frontend/runtime configurations, testing conditions, measured performance, compatibility outcomes, and evidence-backed configuration recommendations.
+## Repository responsibility
 
-The first planned parser and reference test case is DroidDeck, using the IGI 2: Covert Strike test material supplied during project planning. The original user ZIP is intentionally not committed, and this starter repository does not contain a seeded IGI 2 benchmark record or a completed sanitized parser fixture. The architecture is designed to add Winlator, GameHub, GameNative and WinNative parsers without changing the public benchmark data model.
+This repository owns the user-facing web application and platform orchestration. It does **not** own frontend log parsers, benchmark algorithms or model-provider integrations; those are versioned in separate projects:
 
-## Features
+- **Benchmark engine:** `win2droid-benchmark-engine` — parser adapters, canonical benchmark contracts and deterministic metric calculations.
+- **Analysis service:** `win2droid-analysis` — optional, isolated AI interpretation of validated benchmark and security evidence.
 
-- [PLANNED] Searchable PC-game compatibility and benchmark catalogue.
-- [PLANNED] Device catalogue enriched by frontend diagnostic logs and optional Android diagnostics.
-- [PLANNED] Frontend-specific parsers producing one canonical configuration model.
-- [PLANNED] Private upload quarantine, deduplication, ClamAV scanning and isolated extraction.
-- [PLANNED] Optional, policy-gated VirusTotal integration; disabled by default.
-- [PLANNED] Deterministic benchmark calculations from trace/frame-time samples.
-- [PLANNED] Email OTP accounts, public browsing, moderated benchmark submissions and public reports.
-- [PLANNED] Separate OpenCode and open-source OpenClaude agent configurations.
+The GitHub organization profile provides the component overview. Replace `YOUR-ORG` in its links when publishing the organization profile.
 
-## Quick start
+## Platform responsibilities
 
-1. Read [GETTING_STARTED.md](docs/GETTING_STARTED.md).
-2. Review [DEVELOPMENT.md](docs/DEVELOPMENT.md) for local Windows development.
-3. Read [ARCHITECTURE.md](docs/ARCHITECTURE.md) before changing boundaries.
-4. Read [AGENTS.md](AGENTS.md) before using a coding agent.
-5. Use [00_DOCS_INDEX.md](docs/00_DOCS_INDEX.md) to find the relevant specification.
+- Next.js website and contributor dashboard.
+- FastAPI API, identity, authorization and submission lifecycle.
+- PostgreSQL schema and migrations.
+- Private upload intake, quarantine, deduplication and retention.
+- ClamAV scanning and policy-gated optional VirusTotal integration.
+- Bounded extraction and job orchestration.
+- Device catalogue, moderation and publication of sanitized benchmark projections.
 
-## Documentation
+## Security and authority boundaries
 
-The specifications are indexed in [`docs/00_DOCS_INDEX.md`](docs/00_DOCS_INDEX.md). Start with [PROJECT_SPEC.md](docs/PROJECT_SPEC.md), [ARCHITECTURE.md](docs/ARCHITECTURE.md), [DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md), [SECURITY.md](docs/SECURITY.md), and [BENCHMARK_METHODOLOGY.md](docs/BENCHMARK_METHODOLOGY.md).
+- Uploaded executables, libraries, installers and scripts are never executed or loaded by the platform.
+- New archives remain private and quarantined until deterministic security checks permit the next stage.
+- ClamAV and explicit security policy control file handling. AI output cannot override scanner results or release quarantine.
+- The benchmark engine is the authority for calculated metrics. AI may explain validated metrics but cannot create or overwrite them.
+- Human moderation controls publication.
+- Public benchmark projections must exclude raw uploads, personal paths, emails, tokens and private scanner evidence.
 
 ## Project maturity
 
-This repository is an architecture/documentation and runnable-skeleton starting point. Upload ingestion, ClamAV integration, VirusTotal adapter, complete DroidDeck parsing, database migrations, email OTP and benchmark collection are not implemented yet. Do not expose this starter to public uploads.
+This repository is an architecture/documentation and runnable-skeleton starting point. The upload pipeline, full authentication, scanner adapters, database migrations and moderation workflows are not yet complete. Do not expose this starter to public uploads.
 
-## Open items
+## Getting started
 
-- [UNKNOWN: Confirm the final public domain, legal entity and whether the service will ever be commercial. This affects the permitted VirusTotal API tier and privacy terms.]
-- [UNKNOWN: Confirm the production email delivery provider and retention periods before public launch.]
-- [UNKNOWN: Confirm the preferred Android companion-app approach; frontend diagnostic exports remain the initial source.]
+1. Read [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md).
+2. Read [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) for local development.
+3. Read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the multi-repository boundaries.
+4. Read [`docs/INTEGRATIONS.md`](docs/INTEGRATIONS.md) before changing cross-repository contracts.
+5. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before submitting changes.
+
+## Main documentation
+
+- [`docs/PROJECT_SPEC.md`](docs/PROJECT_SPEC.md) — product scope and requirements.
+- [`docs/SECURITY.md`](docs/SECURITY.md) — upload and scanner security.
+- [`docs/PRIVACY.md`](docs/PRIVACY.md) — private artifacts and public projections.
+- [`docs/DATABASE_SCHEMA.md`](docs/DATABASE_SCHEMA.md) — platform persistence.
+- [`docs/INTEGRATIONS.md`](docs/INTEGRATIONS.md) — benchmark and analysis interfaces.
+
+## Development
+
+The website uses Next.js and TypeScript. The platform API and background workflow use Python and FastAPI. Local development currently avoids requiring Docker; production isolation and storage are deployment decisions documented separately.

@@ -13,7 +13,7 @@ Explains planned delivery phases and what is intentionally out of scope. Exact i
 
 ## 3. The explanation
 ### Phase 0 — Repository foundation
-[PLANNED] Documentation, manifests, local health endpoints, test skeleton and OpenCode/OpenClaude agent instructions. Success: local web/API start, tests execute and documentation scan passes.
+[PLANNED] Documentation, manifests, local health endpoints and test skeleton. Success: local web/API start, tests execute and documentation checks pass.
 
 ### Phase 1 — Domain and identity
 [PLANNED] PostgreSQL entities, migrations, email OTP, public/private data separation. Success: schema, login and authorization tests pass.
@@ -25,7 +25,7 @@ Explains planned delivery phases and what is intentionally out of scope. Exact i
 [PLANNED] Parse diagnostics manifest, device report, app/session logs and supported runtime logs. Success: sanitized IGI 2 fixture produces traceable canonical facts; unknown and conflicting facts are surfaced.
 
 ### Phase 4 — Device catalogue and benchmark engine
-[PLANNED] Curated device matching and versioned metrics from raw telemetry. Success: deterministic golden tests and no AI-authored metric values.
+[PLANNED] Curated device matching, versioned metrics from raw telemetry and evidence-linked AI explanations for benchmark diagnostics. Success: deterministic golden tests; AI cannot author metric values.
 
 ### Phase 5 — Moderated public site
 [PLANNED] Game/device pages, compatibility matrix, submission review and public projections. Success: no private artifact data is reachable anonymously.
@@ -40,7 +40,7 @@ Explains planned delivery phases and what is intentionally out of scope. Exact i
 - Server-side game execution and automated playthroughs.
 - Hosting game installers, ROMs or user game binaries.
 - Public access to raw uploaded logs and archives.
-- AI-driven malware verdicts, benchmark calculations or automatic publication without policy gates.
+- AI-generated malware verdicts, benchmark calculations or automatic publication decisions.
 
 ## 4. Open items
 - [UNKNOWN: Deployment provider, public domain, email delivery service and production retention periods remain undecided.]

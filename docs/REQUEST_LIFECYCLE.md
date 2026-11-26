@@ -2,7 +2,7 @@
 > Type: Reference · Status: Planned · Verified against: no-git
 
 ## 1. Purpose and scope
-Defines the path of one API request through validation, authorization, idempotency and task enqueueing. Endpoint and payload details belong to `API_SPEC.md` and `DATA_CONTRACTS.md`.
+Defines the path of one API request through validation, authorization, idempotency and task enqueueing. Endpoint details belong to `API_SPEC.md`; cross-repository payload ownership is described in `INTEGRATIONS.md`.
 
 ## 2. Definitions used in this file
 | Term | Definition |

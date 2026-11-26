@@ -2,7 +2,7 @@
 > Type: Reference · Status: Planned · Verified against: no-git
 
 ## 1. Purpose and scope
-Defines public pages and authenticated contributor/moderator screens. Exact metric calculations are owned by `BENCHMARK_ENGINE_SPEC.md`.
+Defines public pages and authenticated contributor/moderator screens. Exact metric calculations and validity grades are owned by the companion benchmark-engine repository.
 
 ## 2. Definitions used in this file
 | Term | Definition |

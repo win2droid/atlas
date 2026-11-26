@@ -18,6 +18,3 @@ artifacts/private/
 *.sqlite3
 .DS_Store
 Thumbs.db
-
-# Local OpenClaude settings may contain plaintext provider credentials.
-.openclaude/settings.json

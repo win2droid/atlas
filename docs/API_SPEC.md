@@ -2,7 +2,7 @@
 > Type: Reference · Status: Planned · Verified against: no-git
 
 ## 1. Purpose and scope
-Defines the planned public and authenticated HTTP API surface. Payload objects are owned by `DATA_CONTRACTS.md`; error meanings are owned by `ERRORS_AND_RECOVERY.md`.
+Defines the planned public and authenticated Atlas HTTP API surface. Atlas endpoint payloads are defined with their route schemas; cross-service benchmark and analysis payloads are versioned in the owning companion repositories. Error meanings are owned by `ERRORS_AND_RECOVERY.md`.
 
 ## 2. Definitions used in this file
 | Term | Definition |

@@ -18,7 +18,6 @@ Use this checklist during reviews and before publishing a release. Each item is 
 7. AI boundary: verify AI cannot change scanner verdicts, benchmark values or publication state; expected output: permissions and integration tests pass.
 8. Privacy: verify public projections exclude private data; expected output: API authorization/sanitization tests pass.
 9. Operations: verify queues have leases, retries and resource budgets; expected output: worker recovery tests pass.
-10. Agents: verify OpenCode and OpenClaude configs are separate and contain no credentials; expected output: JSON/Markdown lint and secret scan pass.
 
 ## Verify it worked
 - Check the items using the tests in `TESTING.md` and owning docs in `00_DOCS_INDEX.md`.
@@ -29,4 +28,4 @@ Use this checklist during reviews and before publishing a release. Each item is 
 | Symptom | Cause | Fix |
 |---|---|---|
 | A checklist item has no test | Requirement is not yet verifiable. | Add a test or narrow the requirement before sign-off. |
-| Two agents have conflicting write scope | Permission boundary missing. | Restrict write permissions and split agent responsibilities. |
+| Two workers have conflicting write scope | Permission boundary missing. | Restrict write permissions and split worker responsibilities. |

@@ -38,7 +38,7 @@ Defines every supported process environment variable. Configuration files and pr
 The committed `.env.example` contains placeholders only. The application does not load API keys from project files by default.
 
 ## 4. Algorithms
-Load and validate settings at process startup. Secret values must be absent from logs and exception messages. For OpenClaude, note that its own provider settings may be stored as plaintext in the user’s home configuration; never copy that file into this repository.
+Load and validate settings at process startup. Secret values must be absent from logs and exception messages. Provider credentials belong in a secret manager or local untracked environment, never in source control.
 
 ## 5. Examples
 A local developer leaves `VIRUSTOTAL_MODE=disabled` and `VIRUSTOTAL_API_KEY` empty. ClamAV remains the mandatory scanner when `CLAMAV_REQUIRED=true`.

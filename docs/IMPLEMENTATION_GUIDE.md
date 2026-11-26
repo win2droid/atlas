@@ -5,7 +5,7 @@
 Use this build sequence to implement the planned system from an empty repository. It owns delivery order, not detailed system rationale.
 
 ## Prerequisites
-- Read `PROJECT_SPEC.md`, `ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `SECURITY.md`, `STATE_MACHINES.md` and `DATA_CONTRACTS.md`.
+- Read `PROJECT_SPEC.md`, `ARCHITECTURE.md`, `INTEGRATIONS.md`, `DATABASE_SCHEMA.md`, `SECURITY.md` and `STATE_MACHINES.md`.
 - Use local Node.js, Python and PostgreSQL services. Docker is deferred for the first local development phase.
 
 ## Steps
@@ -19,7 +19,7 @@ Use this build sequence to implement the planned system from an empty repository
 8. Implement benchmark engine; deliverable: versioned frame-time calculations; verify golden sample arrays and invalid trace rejection.
 9. Implement moderation and sanitized public projections; deliverable: public game/run pages; verify private raw fields cannot be queried publicly.
 10. Add Winlator, GameHub, GameNative and WinNative adapters one at a time; deliverable: parser coverage matrix and fixtures per frontend.
-11. Add optional AI advisory integrations; deliverable: evidence-linked summaries; verify prompts cannot mutate metrics, scanner verdicts or workflow states.
+11. Add restricted runtime AI analysis for benchmark diagnostics and malware/security triage; deliverable: evidence-linked advisory reports; verify AI cannot mutate metrics, scanner verdicts or workflow states.
 12. Prepare server deployment and Docker packaging only after local behavior, security tests and backup/restore are validated.
 
 ## Verify it worked

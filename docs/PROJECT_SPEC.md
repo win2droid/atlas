@@ -26,7 +26,7 @@ Defines the product goals, non-goals, requirements and success criteria for a co
 ### Non-goals for the first release
 - [PLANNED] No server-side execution of games or uploaded binaries.
 - [PLANNED] No hosting or distribution of game installers, ROMs, copyrighted game files or user game binaries.
-- [PLANNED] No AI-generated FPS values or AI-only approval of malware/benchmark/publication decisions.
+- [PLANNED] Restricted runtime AI analysis for benchmark diagnostics and malware/security triage; no AI-generated metrics or AI-only security/publication decisions.
 - [PLANNED] No universal best-settings profile independent of device, frontend, game build and scenario.
 - [PLANNED] No Docker requirement for local development; container deployment is deferred until server readiness.
 

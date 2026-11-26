@@ -2,7 +2,7 @@
 > Type: Reference · Status: Planned · Verified against: no-git
 
 ## 1. Purpose and scope
-Defines planned tables, columns, relationships, uniqueness, indexes and migrations. Domain meaning is owned by `IDENTITY_MODEL.md`; exact serialized envelopes are owned by `DATA_CONTRACTS.md`.
+Defines planned tables, columns, relationships, uniqueness, indexes and migrations. Domain meaning is owned by `IDENTITY_MODEL.md`; benchmark-engine payload envelopes are versioned and documented in the companion benchmark-engine repository, with platform integration rules in `INTEGRATIONS.md`.
 
 ## 2. Definitions used in this file
 | Term | Definition |

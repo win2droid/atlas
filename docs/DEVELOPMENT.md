@@ -23,16 +23,6 @@ Run the web app and API on a Windows development PC without requiring Docker. Th
 8. In another terminal, run `npm run dev`; expected output: Next.js reports the local web URL.
 9. Open `http://localhost:3000` and `http://127.0.0.1:8000/api/v1/health`; expected output: starter page and JSON health response appear.
 
-### Configure the coding agents
-
-**OpenCode V1** reads the project configuration in `.opencode/opencode.jsonc` and the six Markdown agent definitions in `.opencode/agents/`. This repository deliberately uses V1 `permission` maps and V1 tool names (`bash`, `task`); do not use V2 `permissions` arrays or V2 tool names unless you upgrade OpenCode and migrate the complete configuration. Open the repository root with OpenCode; `project-coder` is the configured primary. Subagents have separate V1 permission scopes in their frontmatter.
-
-**OpenClaude (open-source Twigpine/OpenClaude)** uses project-local agent templates in `.openclaude/agents/` and user-level provider/routing settings in `%USERPROFILE%\.openclaude\settings.json`. The current CLI repository requires Node.js 24.22.1 or newer; verify the installed release. Merge `.openclaude/settings.routing.example.json` into the existing user settings; do not replace the whole file. OpenClaude stores provider API keys in its user settings in plaintext, so keep that file outside Git and protect it with normal OS account permissions.
-
-The OpenRouter model IDs are examples checked on 2026-11-26 and may change availability or pricing. Configure the OpenRouter provider/key in the tool itself; no API key is committed here. DeepSeek is the primary coding model, Nemotron is the independent-family backup, ERNIE handles research, and Hy4 handles documentation/database review. The backup agent is separately selectable; this configuration does not promise automatic rate-limit failover.
-
-Do not give either coding agent access to raw upload quarantine, production secrets, scanner controls or production database credentials. Never run agents with permission-bypass flags. AI outputs are advisory; deterministic services own security verdicts, benchmark calculations and publication transitions.
-
 ## Verify it worked
 The web page shows the Win2Droid Atlas starter screen and `/api/v1/health` returns `{"status":"ok","service":"api","version":"0.1.0"}`. The scaffold does not yet connect UI to the database or accept user uploads.
 

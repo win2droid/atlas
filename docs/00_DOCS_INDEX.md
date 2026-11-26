@@ -1,92 +1,58 @@
-# Documentation index
-> Type: Reference · Status: Planned · Verified against: no-git
+# Platform documentation index
 
-## 1. Purpose and scope
-This index lists the authoritative documentation for Win2Droid Atlas and identifies which document owns each topic. It is the navigation entry point; it does not replace any specification.
+This index covers the website and platform repository only. Parser, canonical benchmark contracts, metric algorithms and runtime AI behavior are owned by the companion repositories.
 
-## 2. Definitions used in this file
-| Term | Definition |
+## Start here
+
+| File | Owns |
 |---|---|
-| Reference | Normative field, behavior, contract or policy description. |
-| Explanation | Product or architecture rationale and trade-offs. |
-| How-to | Task-oriented instructions for contributors. |
-| Tutorial | A guided path to a first working result. |
-| Owner document | The single document that defines a topic authoritatively. |
+| [`PROJECT_SPEC.md`](PROJECT_SPEC.md) | Product scope, goals and acceptance criteria. |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Three-repository architecture, boundaries and data flow. |
+| [`INTEGRATIONS.md`](INTEGRATIONS.md) | Cross-repository contracts, versioning and failure behavior. |
+| [`DEVELOPMENT.md`](DEVELOPMENT.md) | Local Windows development. |
+| [`GETTING_STARTED.md`](GETTING_STARTED.md) | First local run. |
+| [`DECISIONS.md`](DECISIONS.md) | Architecture decisions and alternatives. |
+| [`ROADMAP.md`](ROADMAP.md) | Delivery phases and known gaps. |
 
-## 3. Specification
+## Platform references
 
-### Start here
-| File | Type | Owns |
-|---|---|---|
-| [`PROJECT_SPEC.md`](PROJECT_SPEC.md) | Explanation | Product goals, requirements, non-goals and acceptance criteria. |
-| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Explanation | System boundaries, data flow, worker isolation and component ownership. |
-| [`DEVELOPMENT.md`](DEVELOPMENT.md) | How-to | Run local Windows development and configure both coding-agent tools. |
-| [`GETTING_STARTED.md`](GETTING_STARTED.md) | Tutorial | Bring up the local web/API starter. |
-| [`CONTEXT.md`](CONTEXT.md) | Explanation | Compact orientation for coding agents and contributors. |
-| [`DECISIONS.md`](DECISIONS.md) | Explanation | Architecture decision records and rejected alternatives. |
-| [`ROADMAP.md`](ROADMAP.md) | Explanation | Planned delivery phases and out-of-scope work. |
+| File | Owns |
+|---|---|
+| [`IDENTITY_MODEL.md`](IDENTITY_MODEL.md) | Games, builds, devices, runs, accounts and submissions. |
+| [`STATE_MACHINES.md`](STATE_MACHINES.md) | Upload, scan, processing, review and publication states. |
+| [`API_SPEC.md`](API_SPEC.md) | Atlas HTTP API and authorization. |
+| [`ACCOUNT_MANAGER.md`](ACCOUNT_MANAGER.md) | Email OTP and account lifecycle. |
+| [`SESSION_MANAGER.md`](SESSION_MANAGER.md) | Session creation, storage, expiry and revocation. |
+| [`TASK_LIFECYCLE.md`](TASK_LIFECYCLE.md) | Background job claims, retries and leases. |
+| [`TASK_SCHEDULER.md`](TASK_SCHEDULER.md) | Queue admission, concurrency and dead-letter behavior. |
+| [`REQUEST_LIFECYCLE.md`](REQUEST_LIFECYCLE.md) | API request validation, authorization and enqueueing. |
+| [`DATABASE_SCHEMA.md`](DATABASE_SCHEMA.md) | PostgreSQL platform entities and migrations. |
+| [`ERRORS_AND_RECOVERY.md`](ERRORS_AND_RECOVERY.md) | Stable errors and fail-closed recovery. |
+| [`SECURITY.md`](SECURITY.md) | Upload safety, ClamAV, optional VirusTotal and isolation. |
+| [`PRIVACY.md`](PRIVACY.md) | Private artifacts, redaction, public projections and retention. |
+| [`OBSERVABILITY.md`](OBSERVABILITY.md) | Structured logs, metrics, audit and correlation IDs. |
+| [`DASHBOARD_SPEC.md`](DASHBOARD_SPEC.md) | Public catalogue and contributor/moderator screens. |
+| [`CONFIGURATION.md`](CONFIGURATION.md) | Runtime configuration precedence. |
+| [`ENV.md`](ENV.md) | Environment variables and secret handling. |
+| [`STRUCTURE.md`](STRUCTURE.md) | Directory ownership inside this repository. |
+| [`LOG_INGESTION_SPEC.md`](LOG_INGESTION_SPEC.md) | Platform-side upload, quarantine and safe processing workflow. |
+| [`DEVICE_CATALOG_SPEC.md`](DEVICE_CATALOG_SPEC.md) | Curated device specifications and runtime device evidence. |
 
-### Reference documents
-| File | Type | Owns |
-|---|---|---|
-| [`GLOSSARY.md`](GLOSSARY.md) | Reference | Domain vocabulary, identity terms and evidence states. |
-| [`IDENTITY_MODEL.md`](IDENTITY_MODEL.md) | Reference | Games, builds, devices, frontends, configurations, runs and artifacts. |
-| [`STATE_MACHINES.md`](STATE_MACHINES.md) | Reference | Upload, security, parsing, validation, review and publication transitions. |
-| [`DATA_CONTRACTS.md`](DATA_CONTRACTS.md) | Reference | Canonical facts, provenance, parser envelopes and versioned contracts. |
-| [`CAPABILITIES.md`](CAPABILITIES.md) | Reference | Supported product and frontend capabilities. |
-| [`API_SPEC.md`](API_SPEC.md) | Reference | Planned HTTP routes, request/response conventions and authorization. |
-| [`ACCOUNT_MANAGER.md`](ACCOUNT_MANAGER.md) | Reference | Email OTP authentication, contributor roles and account lifecycle. |
-| [`SESSION_MANAGER.md`](SESSION_MANAGER.md) | Reference | Secure session storage, expiry, rotation and revocation. |
-| [`TASK_LIFECYCLE.md`](TASK_LIFECYCLE.md) | Reference | Background job claims, leases, retries and failure handling. |
-| [`TASK_SCHEDULER.md`](TASK_SCHEDULER.md) | Reference | Queue admission, concurrency, priority and dead-letter policy. |
-| [`REQUEST_LIFECYCLE.md`](REQUEST_LIFECYCLE.md) | Reference | API validation, idempotency, transactions and task enqueueing. |
-| [`RESOURCE_MANAGEMENT.md`](RESOURCE_MANAGEMENT.md) | Reference | Upload quotas, archive expansion limits, timeouts and cleanup. |
-| [`DATABASE_SCHEMA.md`](DATABASE_SCHEMA.md) | Reference | PostgreSQL entity tables, constraints, indexes and migrations. |
-| [`ERRORS_AND_RECOVERY.md`](ERRORS_AND_RECOVERY.md) | Reference | Stable error codes, retry behavior and fail-closed handling. |
-| [`SECURITY.md`](SECURITY.md) | Reference | Upload safety, ClamAV, optional VirusTotal, sandboxing and trust boundaries. |
-| [`PRIVACY.md`](PRIVACY.md) | Reference | Private artifacts, public projections, redaction and retention. |
-| [`OBSERVABILITY.md`](OBSERVABILITY.md) | Reference | Structured logs, audit events, metrics and correlation IDs. |
-| [`DASHBOARD_SPEC.md`](DASHBOARD_SPEC.md) | Reference | Public game pages, compatibility views and benchmark analytics. |
-| [`CONFIGURATION.md`](CONFIGURATION.md) | Reference | Configuration sources, defaults and process precedence. |
-| [`ENV.md`](ENV.md) | Reference | Supported environment variables and secret-handling rules. |
-| [`STRUCTURE.md`](STRUCTURE.md) | Reference | Repository directory ownership and dependency direction. |
-| [`LOG_INGESTION_SPEC.md`](LOG_INGESTION_SPEC.md) | Reference | Quarantine, deduplication, archive inspection and parser workflow. |
-| [`BENCHMARK_METHODOLOGY.md`](BENCHMARK_METHODOLOGY.md) | Reference | Repeatable scenarios, environmental controls and comparability. |
-| [`FRONTEND_CONFIGURATION_MATRIX.md`](FRONTEND_CONFIGURATION_MATRIX.md) | Reference | Per-frontend setting extraction coverage and evidence status. |
-| [`DEVICE_CATALOG_SPEC.md`](DEVICE_CATALOG_SPEC.md) | Reference | Device aliases, variants, authoritative specifications and runtime facts. |
-| [`BENCHMARK_ENGINE_SPEC.md`](BENCHMARK_ENGINE_SPEC.md) | Reference | Raw telemetry validation and versioned deterministic metric calculations. |
+## Companion repositories
 
-### How-to and tutorial documents
-| File | Type | Owns |
-|---|---|---|
-| [`TESTING.md`](TESTING.md) | How-to | Run unit, parser, integration, security and benchmark tests. |
-| [`IMPLEMENTATION_GUIDE.md`](IMPLEMENTATION_GUIDE.md) | How-to | Implement the application in dependency order. |
-| [`ARCHITECTURE_CHECKLIST.md`](ARCHITECTURE_CHECKLIST.md) | How-to | Review architecture, safety, metrics and publication boundaries. |
-| [`DEVELOPMENT.md`](DEVELOPMENT.md) | How-to | Run local Windows development and configure both coding-agent tools. |
-| [`GETTING_STARTED.md`](GETTING_STARTED.md) | Tutorial | Bring up the local web/API starter. |
-| [`HOWTO_ADD_FRONTEND_PARSER.md`](HOWTO_ADD_FRONTEND_PARSER.md) | How-to | Add a frontend adapter and fixture-backed coverage row. |
+- `win2droid-benchmark-engine` owns [`BENCHMARK_ENGINE_SPEC.md`](https://github.com/YOUR-ORG/win2droid-benchmark-engine/blob/main/docs/BENCHMARK_ENGINE_SPEC.md), [`BENCHMARK_METHODOLOGY.md`](https://github.com/YOUR-ORG/win2droid-benchmark-engine/blob/main/docs/BENCHMARK_METHODOLOGY.md), [`DATA_CONTRACTS.md`](https://github.com/YOUR-ORG/win2droid-benchmark-engine/blob/main/docs/DATA_CONTRACTS.md), frontend parser coverage and parser extension guidance.
+- `win2droid-analysis` owns [`RUNTIME_AI_SPEC.md`](https://github.com/YOUR-ORG/win2droid-analysis/blob/main/docs/RUNTIME_AI_SPEC.md) and the analysis request/response schemas.
 
-### Root entry points
-- [Repository README](../README.md) — repository overview and links.
-- [Repository agent instructions](../AGENTS.md) — instructions for coding agents.
+Replace `YOUR-ORG` with the GitHub organization handle before publishing.
 
-## 4. Algorithms
-Use the owner document for each topic. If two documents appear to disagree, update the owner first and link to it from the secondary document. The parser and benchmark contracts are versioned independently of UI copy.
+## Common task navigation
 
-## 5. Examples
-- Upload/security work: `LOG_INGESTION_SPEC.md`, `SECURITY.md`, `PRIVACY.md`, `STATE_MACHINES.md`.
-- New frontend support: `FRONTEND_CONFIGURATION_MATRIX.md`, `HOWTO_ADD_FRONTEND_PARSER.md`.
-- Benchmark calculation: `BENCHMARK_METHODOLOGY.md`, `BENCHMARK_ENGINE_SPEC.md`.
-- Schema work: `IDENTITY_MODEL.md`, `DATABASE_SCHEMA.md`, `DATA_CONTRACTS.md`.
+- Upload/security changes: `LOG_INGESTION_SPEC.md`, `SECURITY.md`, `PRIVACY.md`, `STATE_MACHINES.md`.
+- API/database changes: `API_SPEC.md`, `DATABASE_SCHEMA.md`, `IDENTITY_MODEL.md`.
+- New frontend or benchmark metric: companion benchmark-engine repository plus `INTEGRATIONS.md`.
+- Runtime analysis behavior: companion analysis repository plus `INTEGRATIONS.md`.
+- Cross-repository schema changes: `INTEGRATIONS.md` and the schema owner's documentation.
 
-## 6. Forbidden
-Do not duplicate normative schemas or state tables in secondary documents without marking them as copied summaries. Do not treat planned behavior as implemented behavior.
+## Rules
 
-## 7. Extension points
-Add a document only when it has one clear owner topic, one Diátaxis type and an entry in this index and `docs/_PLAN.md`.
-
-## Open items
-- [UNKNOWN: Add implementation links and source anchors as features become implemented.]
-
-## See also
-See `PROJECT_SPEC.md` for product scope and `ARCHITECTURE.md` for component boundaries.
+Use the owner document/repository for each normative contract. Do not duplicate schemas or transition tables across repositories. Planned behavior must never be described as implemented behavior.

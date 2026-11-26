@@ -42,7 +42,7 @@ A DroidDeck ZIP contains `diagnostics-manifest.json`, `device.txt`, `app.log`, `
 Never execute scripts, EXEs, DLLs, installers, macros or archive members. Never trust client MIME or filenames. Never unzip into a public directory. Never drop truncation or unsupported-file warnings. Never send raw log contents to an AI or external scanner by default.
 
 ## 7. Extension points
-Each frontend adds a versioned detection signature, parser and golden fixture set using `HOWTO_ADD_FRONTEND_PARSER.md`.
+Each frontend adds a versioned detection signature, parser and golden fixture set in the companion benchmark-engine repository. Atlas owns the safe intake, quarantine, extraction and orchestration boundary.
 
 ## Open items
 none

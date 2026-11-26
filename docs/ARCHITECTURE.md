@@ -1,64 +1,55 @@
-# Win2Droid Atlas architecture
-> Type: Explanation · Status: Planned · Verified against: no-git
+# Win2Droid Atlas platform architecture
 
-## 1. Purpose and scope
-Explains component boundaries and the end-to-end architecture. It does not own exact endpoints, entity columns or transition tables.
+## Scope
 
-## 2. Definitions used in this file
-| Term | Definition |
-|---|---|
-| Web app | Next.js public catalogue and contributor UI. |
-| API | FastAPI boundary for identity, catalogue and submission operations. |
-| Worker | Background process that performs scanning, extraction, parsing or metric processing. |
-| Quarantine | Private storage area for new uploads before security acceptance. |
-| Canonical contract | Versioned JSON structure shared by parsers and downstream services. |
-| Advisory AI | Optional model-assisted analysis that cannot bypass deterministic gates. |
+This repository owns the website, API, persistence, upload-security workflow, moderation and publication orchestration. Parsing, deterministic benchmark calculations and runtime AI analysis are maintained in separate repositories with explicit versioned interfaces.
 
-## 3. The explanation
+## System flow
+
 ```mermaid
 flowchart TD
- U[Contributor] --> W[Next.js Web]
- W --> A[FastAPI API]
- A --> Q[Private Quarantine]
- A --> J[Task Queue / PostgreSQL]
- J --> S[Security Worker]
- S --> X[Isolated Extraction Worker]
- X --> P[Frontend Parser]
- P --> V[Canonical Validation]
- V --> B[Benchmark Engine]
- B --> M[Moderation]
- M --> PUB[Public Catalogue]
- P -. sanitized facts only .-> AI[Advisory AI]
- AI -. suggestions, never gates .-> M
+  U[Contributor] --> W[Next.js website]
+  W --> A[Atlas FastAPI platform]
+  A --> Q[Private quarantine]
+  Q --> S[ClamAV and deterministic policy]
+  S --> X[Bounded isolated extraction]
+  X --> E[Benchmark engine package / worker]
+  E --> V[Contract and metric validation]
+  V --> AI[Optional analysis service]
+  V --> M[Moderation]
+  AI --> M
+  M --> DB[(PostgreSQL)]
+  DB --> P[Sanitized public catalogue]
 ```
 
-### Boundaries
-- Web owns presentation and client-side interaction; it never stores secrets or accesses the private filesystem.
-- API owns authentication, authorization, request validation, idempotency and state transitions.
-- Upload worker owns safe archive intake and must have no execution capability for archive members.
-- Scanner worker owns ClamAV calls and optional VirusTotal adapter calls.
-- Parser worker reads only bounded, extracted text/configuration in an isolated workspace.
-- Benchmark engine owns metric algorithms and validation; it accepts raw samples, not AI interpretations.
-- Moderation owns the final public visibility decision.
-- AI receives bounded, sanitized text or canonical facts and returns suggestions with evidence references.
+## Repository responsibilities
 
-## 4. Alternatives considered
-A monolithic API that extracts ZIP files inline was rejected because archive parsers expand the attack surface of the public request process. A microservice per frontend was rejected for the MVP because each service would need independent operations, deployment and schema coordination. A modular parser registry within an isolated worker is proposed.
+| Repository | Owns | Must not own |
+|---|---|---|
+| `win2droid-atlas` | Web UI, API, identity, database, uploads, security gates, queueing, moderation and publication | Parser implementations, metric algorithms, model-provider credentials or AI prompts |
+| `win2droid-benchmark-engine` | Frontend adapters, canonical parse contracts, normalized telemetry, deterministic metrics and validity grades | Upload authorization, raw archive extraction, database writes, scanner verdicts or AI-authored metrics |
+| `win2droid-analysis` | Optional runtime AI orchestration, provider adapters, evidence-bound explanations and advisory reports | Shell/file execution, raw-upload access, scanner control, metric computation, state changes or publication |
 
-## 5. Worked example
-A parser reads `device.txt` and `session.log` in a previously extracted safe workspace, emits facts such as `fex.preset` and `graphics.driver`, and attaches artifact hashes and JSON paths/line ranges. The canonical validator rejects unknown schema versions, invalid units and unsupported enum values while retaining the original artifact privately.
+## Trust and execution boundaries
 
-## Extension points
-- Frontend parser interface: `FrontendParser`.
-- VirusTotal adapter: optional, policy-gated scanner enrichment.
-- Storage adapter: local private directory in development; S3-compatible storage later.
-- Email delivery adapter: console OTP in local development; provider adapter later.
-- Device catalogue importers: curated sources with provenance.
+1. Atlas accepts the upload and stores it in private quarantine.
+2. Deterministic archive inspection applies size, member-count, path and expansion limits. ClamAV scanning is required. Optional VirusTotal checks are contract/privacy gated.
+3. Only approved, bounded text/configuration artifacts from a safe extraction workspace are passed to the benchmark engine. The engine never extracts or executes the original archive.
+4. The engine emits a versioned parse envelope and deterministic metric results with provenance, algorithm versions and validity grades.
+5. Atlas may submit a sanitized, bounded evidence bundle to the analysis service. Analysis is optional and cannot block core deterministic safety controls.
+6. Atlas validates returned report schemas and evidence references. Moderation and publication remain platform-owned decisions.
 
-## Suggested stack (non-binding)
+## Integration strategy
 
-[PROPOSED] Next.js + TypeScript, FastAPI + Python, PostgreSQL, Python workers and local filesystem storage during development. Production storage and worker isolation are deployment decisions.
+- The benchmark engine is initially consumed as a pinned Python package/worker, not as a separately deployed network service. This gives it independent source control and releases without introducing a network hop for deterministic calculations.
+- The analysis component has a separate internal HTTP service boundary. It owns provider credentials and model-specific dependencies.
+- Each integration uses a versioned JSON contract. The consuming repository pins a released version and runs contract tests. No repository imports another repository's source tree directly.
+- Local development may use editable package installs from sibling checkouts; production must pin immutable package/service versions.
 
-## Open items
-- [UNKNOWN: Final queue implementation is not selected. A PostgreSQL-backed job table is proposed for the MVP.]
-- [UNKNOWN: Production object storage provider is not selected.]
+## Non-negotiable authority rules
+
+- AI never creates, edits or replaces computed metric values.
+- AI never changes scan verdicts, releases quarantine, changes authorization or advances workflow state.
+- Scanner and extraction workers do not depend on analysis providers.
+- An AI outage must not weaken upload security, benchmark validation or publication policy.
+- Unknown or missing telemetry remains unknown; do not fill gaps with defaults.

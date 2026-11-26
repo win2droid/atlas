@@ -3,9 +3,9 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "win2droid-atlas"
+name = "win2droid-atlas-platform"
 version = "0.1.0"
-description = "PC game compatibility and benchmark database for Android execution frontends"
+description = "Win2Droid Atlas website and platform API"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115,<1",
@@ -27,8 +27,8 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-where = ["services/api", "workers", "parsers"]
-include = ["app*", "upload_ingestion*", "security_scanner*", "safe_extraction*", "log_parser*", "benchmark_processor*", "contracts*", "droiddeck*", "winlator*", "gamehub*", "gamenative*", "winnative*"]
+where = ["services/api", "workers"]
+include = ["app*", "upload_ingestion*", "security_scanner*", "safe_extraction*", "log_parser*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["services/api", "."]

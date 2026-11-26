@@ -2,7 +2,7 @@
 > Type: Reference · Status: Planned · Verified against: no-git
 
 ## 1. Purpose and scope
-Defines the vocabulary and rules for describing what each frontend version can export or what telemetry source can measure. It does not define per-frontend coverage, which lives in `FRONTEND_CONFIGURATION_MATRIX.md`.
+Defines the vocabulary and rules for describing what each frontend version can export or what telemetry source can measure. Per-frontend extraction coverage belongs to the companion benchmark-engine repository.
 
 ## 2. Definitions used in this file
 | Term | Definition |
