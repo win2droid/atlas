@@ -26,9 +26,9 @@ flowchart TD
 
 | Repository | Owns | Must not own |
 |---|---|---|
-| `win2droid-atlas` | Web UI, API, identity, database, uploads, security gates, queueing, moderation and publication | Parser implementations, metric algorithms, model-provider credentials or AI prompts |
-| `win2droid-benchmark-engine` | Frontend adapters, canonical parse contracts, normalized telemetry, deterministic metrics and validity grades | Upload authorization, raw archive extraction, database writes, scanner verdicts or AI-authored metrics |
-| `win2droid-analysis` | Optional runtime AI orchestration, provider adapters, evidence-bound explanations and advisory reports | Shell/file execution, raw-upload access, scanner control, metric computation, state changes or publication |
+| `atlas` | Web UI, API, identity, database, uploads, security gates, queueing, moderation and publication | Parser implementations, metric algorithms, model-provider credentials or AI prompts |
+| `benchmark-engine` | Frontend adapters, canonical parse contracts, normalized telemetry, deterministic metrics and validity grades | Upload authorization, raw archive extraction, database writes, scanner verdicts or AI-authored metrics |
+| `analysis` | Optional runtime AI orchestration, provider adapters, evidence-bound explanations and advisory reports | Shell/file execution, raw-upload access, scanner control, metric computation, state changes or publication |
 
 ## Trust and execution boundaries
 

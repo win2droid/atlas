@@ -40,10 +40,10 @@ This index covers the website and platform repository only. Parser, canonical be
 
 ## Companion repositories
 
-- `win2droid-benchmark-engine` owns [`BENCHMARK_ENGINE_SPEC.md`](https://github.com/YOUR-ORG/win2droid-benchmark-engine/blob/main/docs/BENCHMARK_ENGINE_SPEC.md), [`BENCHMARK_METHODOLOGY.md`](https://github.com/YOUR-ORG/win2droid-benchmark-engine/blob/main/docs/BENCHMARK_METHODOLOGY.md), [`DATA_CONTRACTS.md`](https://github.com/YOUR-ORG/win2droid-benchmark-engine/blob/main/docs/DATA_CONTRACTS.md), frontend parser coverage and parser extension guidance.
-- `win2droid-analysis` owns [`RUNTIME_AI_SPEC.md`](https://github.com/YOUR-ORG/win2droid-analysis/blob/main/docs/RUNTIME_AI_SPEC.md) and the analysis request/response schemas.
+- `benchmark-engine` owns [`BENCHMARK_ENGINE_SPEC.md`](https://github.com/win2droid/benchmark-engine/blob/master/docs/BENCHMARK_ENGINE_SPEC.md), [`BENCHMARK_METHODOLOGY.md`](https://github.com/win2droid/benchmark-engine/blob/master/docs/BENCHMARK_METHODOLOGY.md), [`DATA_CONTRACTS.md`](https://github.com/win2droid/benchmark-engine/blob/master/docs/DATA_CONTRACTS.md), frontend parser coverage and parser extension guidance.
+- `analysis` owns [`RUNTIME_AI_SPEC.md`](https://github.com/win2droid/analysis/blob/master/docs/RUNTIME_AI_SPEC.md) and the analysis request/response schemas.
 
-Replace `YOUR-ORG` with the GitHub organization handle before publishing.
+The repository links use the `win2droid` organization handle and the `master` branch; verify them against the created repositories before publishing.
 
 ## Common task navigation
 

@@ -15,7 +15,7 @@ docs/                     Platform specifications and integration map
 tests/                    Platform tests
 ```
 
-Parser implementations, parser contracts, metric definitions and deterministic calculations belong in `win2droid-benchmark-engine`. Runtime AI schemas and providers belong in `win2droid-analysis`.
+Parser implementations, parser contracts, metric definitions and deterministic calculations belong in `benchmark-engine`. Runtime AI schemas and providers belong in `analysis`.
 
 ## Dependency direction
 

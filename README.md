@@ -6,10 +6,10 @@ Win2Droid Atlas is the website and platform API for a community-maintained catal
 
 This repository owns the user-facing web application and platform orchestration. It does **not** own frontend log parsers, benchmark algorithms or model-provider integrations; those are versioned in separate projects:
 
-- **Benchmark engine:** `win2droid-benchmark-engine` — parser adapters, canonical benchmark contracts and deterministic metric calculations.
-- **Analysis service:** `win2droid-analysis` — optional, isolated AI interpretation of validated benchmark and security evidence.
+- **Benchmark engine:** `benchmark-engine` — parser adapters, canonical benchmark contracts and deterministic metric calculations.
+- **Analysis service:** `analysis` — optional, isolated AI interpretation of validated benchmark and security evidence.
 
-The GitHub organization profile provides the component overview. Replace `YOUR-ORG` in its links when publishing the organization profile.
+The GitHub organization profile provides the component overview. Its links use the `win2droid` organization handle.
 
 ## Platform responsibilities
 

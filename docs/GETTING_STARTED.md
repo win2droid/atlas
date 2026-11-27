@@ -8,7 +8,7 @@ You will see the starter website and a working API health response on your Windo
 Windows 10/11, Node.js 22+, Python 3.12+, npm and Git are installed; PostgreSQL is not required for the starter health endpoint.
 
 ## Steps
-1. Open PowerShell in the repository root; expected output: the current directory ends in `win2droid-atlas`.
+1. Open PowerShell in the repository root; expected output: the current directory ends in `atlas`.
 2. Run `npm install`; expected output: the web workspace dependencies install.
 3. Run `py -3.12 -m venv .venv`; expected output: a `.venv` directory is created.
 4. Run `.\.venv\Scripts\python.exe -m pip install -e ".[dev]"`; expected output: the Python project and development dependencies install.

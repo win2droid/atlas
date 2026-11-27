@@ -2,9 +2,9 @@
 
 ## Repositories
 
-- `win2droid-atlas`: platform API, website, persistence, upload security and workflow orchestration.
-- `win2droid-benchmark-engine`: parsers, canonical parse-envelope schema, normalized telemetry and deterministic metric calculations.
-- `win2droid-analysis`: optional AI analysis service and advisory result schema.
+- `atlas`: platform API, website, persistence, upload security and workflow orchestration.
+- `benchmark-engine`: parsers, canonical parse-envelope schema, normalized telemetry and deterministic metric calculations.
+- `analysis`: optional AI analysis service and advisory result schema.
 
 ## Contract ownership
 
