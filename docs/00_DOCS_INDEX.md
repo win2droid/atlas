@@ -11,8 +11,8 @@ This index covers the website and platform repository only. Parser, canonical be
 | [`INTEGRATIONS.md`](INTEGRATIONS.md) | Cross-repository contracts, versioning and failure behavior. |
 | [`DEVELOPMENT.md`](DEVELOPMENT.md) | Local Windows development. |
 | [`GETTING_STARTED.md`](GETTING_STARTED.md) | First local run. |
-| [`DECISIONS.md`](DECISIONS.md) | Architecture decisions and alternatives. |
-| [`ROADMAP.md`](ROADMAP.md) | Delivery phases and known gaps. |
+
+Internal planning and implementation documents are maintained in a private development repository and are not published here.
 
 ## Platform references
 
@@ -21,16 +21,10 @@ This index covers the website and platform repository only. Parser, canonical be
 | [`IDENTITY_MODEL.md`](IDENTITY_MODEL.md) | Games, builds, devices, runs, accounts and submissions. |
 | [`STATE_MACHINES.md`](STATE_MACHINES.md) | Upload, scan, processing, review and publication states. |
 | [`API_SPEC.md`](API_SPEC.md) | Atlas HTTP API and authorization. |
-| [`ACCOUNT_MANAGER.md`](ACCOUNT_MANAGER.md) | Email OTP and account lifecycle. |
-| [`SESSION_MANAGER.md`](SESSION_MANAGER.md) | Session creation, storage, expiry and revocation. |
-| [`TASK_LIFECYCLE.md`](TASK_LIFECYCLE.md) | Background job claims, retries and leases. |
-| [`TASK_SCHEDULER.md`](TASK_SCHEDULER.md) | Queue admission, concurrency and dead-letter behavior. |
-| [`REQUEST_LIFECYCLE.md`](REQUEST_LIFECYCLE.md) | API request validation, authorization and enqueueing. |
 | [`DATABASE_SCHEMA.md`](DATABASE_SCHEMA.md) | PostgreSQL platform entities and migrations. |
 | [`ERRORS_AND_RECOVERY.md`](ERRORS_AND_RECOVERY.md) | Stable errors and fail-closed recovery. |
 | [`SECURITY.md`](SECURITY.md) | Upload safety, ClamAV, optional VirusTotal and isolation. |
 | [`PRIVACY.md`](PRIVACY.md) | Private artifacts, redaction, public projections and retention. |
-| [`OBSERVABILITY.md`](OBSERVABILITY.md) | Structured logs, metrics, audit and correlation IDs. |
 | [`DASHBOARD_SPEC.md`](DASHBOARD_SPEC.md) | Public catalogue and contributor/moderator screens. |
 | [`CONFIGURATION.md`](CONFIGURATION.md) | Runtime configuration precedence. |
 | [`ENV.md`](ENV.md) | Environment variables and secret handling. |

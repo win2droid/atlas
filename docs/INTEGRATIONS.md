@@ -10,9 +10,9 @@
 
 | Contract | Authoritative owner | Consumers |
 |---|---|---|
-| Parser output / canonical facts | Benchmark engine (`src/win2droid_benchmark_engine/contracts/`) | Atlas and Analysis |
-| Metric names, units, algorithm IDs and validity | Benchmark engine (`src/win2droid_benchmark_engine/contracts/`) | Atlas and Analysis |
-| Analysis request/response | Analysis service (`src/win2droid_analysis/schemas/`) | Atlas |
+| Parser output / canonical facts | Package `win2droid-benchmark-engine` (pinned release), schema ID `https://win2droid.invalid/schemas/parse-envelope.v1.json` | Atlas and Analysis |
+| Metric names, units, algorithm IDs and validity | Package `win2droid-benchmark-engine` (pinned release), `metrics/metric-catalog.v1.json` | Atlas and Analysis |
+| Analysis request/response | Service `win2droid-analysis` HTTP API `v1`, schema IDs `https://win2droid.invalid/schemas/analysis-request.v1.json` and `analysis-response.v1.json` | Atlas |
 | User, game, device, submission and publication entities | Atlas (`docs/DATABASE_SCHEMA.md`) | Atlas only; external services receive minimized projections |
 
 ## Versioning

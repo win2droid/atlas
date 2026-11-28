@@ -30,7 +30,8 @@ Defines the upload-to-parser pipeline, file/artifact handling and canonical inge
 The initial DroidDeck detector looks for a diagnostics manifest and expected report/log inventory. Detection must be versioned and fixture-tested. A filename alone is insufficient when content signatures disagree.
 
 ### Parse output
-Each fact records canonical path, JSON-safe value, status, source artifact SHA-256, member path, source locator, extractor/parser version and confidence. Parser warnings include truncated files, missing members, unsupported formats, conflicting values and unrecognized settings.
+
+The canonical output envelope and fact fields are owned by the pinned `win2droid-benchmark-engine` release, schema ID `https://win2droid.invalid/schemas/parse-envelope.v1.json`. Atlas validates against that published schema and does not redefine the fact shape here. Parser warnings use the same envelope's `warnings` field.
 
 ## 4. Algorithms
 Stream upload to private storage while calculating SHA-256. Read ZIP metadata under limits before extraction. Scan archive and supported extracted members according to policy. Extract only safe paths into an ephemeral workspace; reject absolute paths, traversal, symlinks, collisions and disallowed member types. Dispatch the matching parser. Validate and persist its envelope transactionally with source locators. Clean the workspace after the task lease ends.
